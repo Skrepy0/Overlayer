@@ -14,7 +14,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.system.MemoryStack;
 
 import java.util.List;
 
@@ -155,12 +154,7 @@ public class OverlayerSettingsScreen extends Screen {
     }
 
     private void openFileChooser() {
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            String result = selectFile(stack);
-            if (result != null) {
-                this.pathInput.setValue(result);
-            }
-        }
+        selectFile(this.minecraft.getWindow().handle(), this.screenExecutor, path -> this.pathInput.setValue(path));
     }
 
     private void addCurrentPath() {

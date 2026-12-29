@@ -17,7 +17,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.system.MemoryStack;
 
 import javax.imageio.ImageIO;
 import javax.imageio.stream.ImageInputStream;
@@ -301,16 +300,12 @@ public class ImageEditScreen extends Screen {
     }
 
     private void openFileChooser() {
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            // 假设 selectFile 存在（可能在其他类中实现），若报错请补充实现
-            String result = selectFile(stack);
-            if (result != null) {
-                this.pathInput.setValue(result);
-                entry.setPath(result);
-                entry.clearCache();
-                loadPreviewDimension(result);
-            }
-        }
+        selectFile(this.minecraft.getWindow().handle(), this.screenExecutor, path -> {
+            this.pathInput.setValue(path);
+            entry.setPath(path);
+            entry.clearCache();
+            loadPreviewDimension(path);
+        });
     }
 
     private void saveAndClose() {

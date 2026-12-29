@@ -38,28 +38,9 @@ configurations {
     }
 }
 
-def os = org.gradle.internal.os.OperatingSystem.current()
-def lwjglNatives = os.isWindows() ? "natives-windows" :
-        os.isMacOsX() ? "natives-macos" :
-                "natives-linux"
-
 dependencies {
     implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
     implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
-
-    implementation platform("org.lwjgl:lwjgl-bom:$rootProject.lwjgl_version")
-
-    implementation "org.lwjgl:lwjgl"
-    implementation "org.lwjgl:lwjgl-glfw"
-    implementation "org.lwjgl:lwjgl-tinyfd"
-
-    shadowBundle "org.lwjgl:lwjgl:$rootProject.lwjgl_version"
-    shadowBundle "org.lwjgl:lwjgl-glfw:$rootProject.lwjgl_version"
-    shadowBundle "org.lwjgl:lwjgl-tinyfd:$rootProject.lwjgl_version"
-
-    runtimeOnly "org.lwjgl:lwjgl:$rootProject.lwjgl_version:$lwjglNatives"
-    runtimeOnly "org.lwjgl:lwjgl-glfw:$rootProject.lwjgl_version:$lwjglNatives"
-    runtimeOnly "org.lwjgl:lwjgl-tinyfd:$rootProject.lwjgl_version:$lwjglNatives"
 
     common(project(path: ':common')) {
         transitive = false
