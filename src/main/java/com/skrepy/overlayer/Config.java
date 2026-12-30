@@ -11,19 +11,22 @@ public class Config {
 
     private Config() {
     }
-    public static void init(OverlayerData data){
-        titleScreenBtnXOffset=data.getTitleScreenBtnXOffset();
-        titleScreenBtnYOffset=data.getTitleScreenBtnYOffset();
-        optionsScreenBtnXOffset=data.getOptionsScreenBtnXOffset();
-        optionsScreenBtnYOffset=data.getOptionsScreenBtnYOffset();
+
+    public static void init(OverlayerData data) {
+        titleScreenBtnXOffset = data.getTitleScreenBtnXOffset();
+        titleScreenBtnYOffset = data.getTitleScreenBtnYOffset();
+        optionsScreenBtnXOffset = data.getOptionsScreenBtnXOffset();
+        optionsScreenBtnYOffset = data.getOptionsScreenBtnYOffset();
     }
-    public static OverlayerData writeData(OverlayerData data){
+
+    public static OverlayerData writeData(OverlayerData data) {
         data.setTitleScreenBtnXOffset(titleScreenBtnXOffset);
         data.setTitleScreenBtnYOffset(titleScreenBtnYOffset);
         data.setOptionsScreenBtnXOffset(optionsScreenBtnXOffset);
         data.setTitleScreenBtnYOffset(optionsScreenBtnYOffset);
         return data;
     }
+
     public static int getOptionsScreenBtnYOffset() {
         return optionsScreenBtnYOffset;
     }
