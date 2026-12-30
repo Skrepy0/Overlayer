@@ -5,10 +5,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-
-import org.lwjgl.PointerBuffer;
-import org.lwjgl.system.MemoryStack;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
+import java.util.concurrent.Executor;
+import java.util.function.Consumer;
 
 import com.skrepy.overlayer.Overlayer;
 import com.skrepy.overlayer.data.ImageEntry;
@@ -50,17 +48,9 @@ public class OverlayerManager {
         return Files.exists(path) && Files.isRegularFile(path);
     }
 
-    public static String selectFile(MemoryStack stack) {
-        PointerBuffer filterPatterns = stack.mallocPointer(Overlayer.validFormat.size() + 1);
-        for (String format : Overlayer.validFormat) {
-            String pattern = "*." + format;
-            filterPatterns.put(stack.UTF8(pattern));
-        }
-        filterPatterns.flip();
-
-        return TinyFileDialogs.tinyfd_openFileDialog(
-                Component.translatable("overlayer.screen.common.select_pic").getString(), null, filterPatterns, null, false
-        );
+    public static void selectFile(Executor screenExecutor, Consumer<String> onSelected) {
+        String label = Component.translatable("overlayer.screen.common.select_pic").getString();
+        ImageFileDialog.open(label, Overlayer.validFormat, screenExecutor, onSelected);
     }
 
     public List<ImageEntry> getInstances() {
