@@ -6,7 +6,6 @@ import static com.skrepy.overlayer.manager.OverlayerManager.*;
 import java.util.List;
 
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.system.MemoryStack;
 
 import com.skrepy.overlayer.Overlayer;
 import com.skrepy.overlayer.client.gui.components.ImageList;
@@ -158,12 +157,7 @@ public class OverlayerSettingsScreen extends Screen {
     }
 
     private void openFileChooser() {
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            String result = selectFile(stack);
-            if (result != null) {
-                this.pathInput.setValue(result);
-            }
-        }
+        selectFile(this.screenExecutor, path -> this.pathInput.setValue(path));
     }
 
     private void addCurrentPath() {
