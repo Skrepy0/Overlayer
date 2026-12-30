@@ -8,11 +8,8 @@ dependencies {
         exclude group: 'javax.media', module: 'jai_imageio'
         exclude group: 'org.slf4j'
     }
-
-    implementation platform("org.lwjgl:lwjgl-bom:$rootProject.lwjgl_version")
-    implementation "org.lwjgl:lwjgl"
-    implementation "org.lwjgl:lwjgl-tinyfd"
 }
+
 sourceSets {
     main {
         resources {

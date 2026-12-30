@@ -34,23 +34,8 @@ repositories {
     }
 }
 
-def os = org.gradle.internal.os.OperatingSystem.current()
-def lwjglNatives = os.isWindows() ? "natives-windows" :
-        os.isMacOsX() ? "natives-macos" :
-                "natives-linux"
-
 dependencies {
     neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
-
-    // 编译期依赖
-    implementation platform("org.lwjgl:lwjgl-bom:$rootProject.lwjgl_version")
-    implementation "org.lwjgl:lwjgl"
-    implementation "org.lwjgl:lwjgl-tinyfd"
-
-    include "org.lwjgl:lwjgl:$rootProject.lwjgl_version"
-    include "org.lwjgl:lwjgl:$rootProject.lwjgl_version:$lwjglNatives"
-    include "org.lwjgl:lwjgl-tinyfd:$rootProject.lwjgl_version"
-    include "org.lwjgl:lwjgl-tinyfd:$rootProject.lwjgl_version:$lwjglNatives"
 
     common(project(path: ':common')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionNeoForge')

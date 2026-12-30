@@ -5,15 +5,14 @@ import com.skrepy.overlayer.data.ImageEntry;
 import com.skrepy.overlayer.data.OverlayerData;
 import com.skrepy.overlayer.data.OverlayerDataManager;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.PointerBuffer;
-import org.lwjgl.system.MemoryStack;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executor;
+import java.util.function.Consumer;
 
 import static com.skrepy.overlayer.PlatformUtils.invalidateSortCache;
 
@@ -49,17 +48,10 @@ public class OverlayerManager {
         return Files.exists(path) && Files.isRegularFile(path);
     }
 
-    public static String selectFile(MemoryStack stack) {
-        PointerBuffer filterPatterns = stack.mallocPointer(CommonOverlayer.validFormat.size() + 1);
-        for (String format : CommonOverlayer.validFormat) {
-            String pattern = "*." + format;
-            filterPatterns.put(stack.UTF8(pattern));
-        }
-        filterPatterns.flip();
-
-        return TinyFileDialogs.tinyfd_openFileDialog(
-                Component.translatable("overlayer.screen.common.select_pic").getString(), null, filterPatterns, null, false
-        );
+    public static void selectFile(long window, Executor screenExecutor, Consumer<String> onSelected) {
+        String label = Component.translatable("overlayer.screen.common.select_pic").getString();
+        ImageFileDialog.open(window, label, CommonOverlayer.validFormat,
+                path -> screenExecutor.execute(() -> onSelected.accept(path)));
     }
 
     public List<ImageEntry> getInstances() {

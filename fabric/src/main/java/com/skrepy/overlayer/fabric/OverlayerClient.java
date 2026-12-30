@@ -8,14 +8,13 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 
 public class OverlayerClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath("overlayer", "general"));
 
     public static final KeyMapping TOGGLE_OVERLAY = new KeyMapping(
-            "key.overlayer.toggle_show_status", InputConstants.Type.KEYBOARD, GLFW.GLFW_KEY_F1, CATEGORY
+            "key.overlayer.toggle_show_status", InputConstants.Type.KEYBOARD, InputConstants.KEY_F1, CATEGORY
     );
 
     public static boolean overlayVisible = true;
