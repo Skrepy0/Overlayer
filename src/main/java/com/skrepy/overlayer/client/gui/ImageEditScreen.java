@@ -16,7 +16,6 @@ import javax.imageio.ImageIO;
 import javax.imageio.stream.ImageInputStream;
 
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.system.MemoryStack;
 
 import com.skrepy.overlayer.client.gui.components.ScrollablePanel;
 import com.skrepy.overlayer.data.ImageEntry;
@@ -286,16 +285,12 @@ public class ImageEditScreen extends Screen {
     }
 
     private void openFileChooser() {
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            // 假设 selectFile 存在（可能在其他类中实现），若报错请补充实现
-            String result = selectFile(stack);
-            if (result != null) {
-                this.pathInput.setValue(result);
-                entry.setPath(result);
-                entry.clearCache();
-                loadPreviewDimension(result);
-            }
-        }
+        selectFile(this.screenExecutor, path -> {
+            this.pathInput.setValue(path);
+            entry.setPath(path);
+            entry.clearCache();
+            loadPreviewDimension(path);
+        });
     }
 
     private void saveAndClose() {
