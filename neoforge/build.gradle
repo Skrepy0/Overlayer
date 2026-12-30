@@ -2,6 +2,8 @@ plugins {
     id 'com.gradleup.shadow'
 }
 
+apply from: rootProject.file('gradle/release-compression.gradle')
+
 architectury {
     platformSetupLoomIde()
     neoForge()

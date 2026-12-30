@@ -1,0 +1,37 @@
+// Keep every Shadow entry, including codecs, ICC profiles and loader metadata.
+// java.util.zip permits a higher DEFLATE level than the default archive writer.
+plugins.withId("com.gradleup.shadow") {
+    tasks.named("shadowJar") {
+        def compressionEnabled = providers.gradleProperty("releaseCompression").map { it.toBoolean() }.orElse(true)
+        inputs.property("releaseCompressionEnabled", compressionEnabled)
+        inputs.property("releaseCompressionLevel", 9)
+        doLast {
+            if (!compressionEnabled.get()) return
+            File archive = archiveFile.get().asFile
+            File temporary = File.createTempFile("release-compressed-", ".jar", archive.parentFile)
+            try {
+                new java.util.zip.ZipFile(archive).withCloseable { source ->
+                    new java.util.zip.ZipOutputStream(new BufferedOutputStream(new FileOutputStream(temporary))).withCloseable { output ->
+                        output.setLevel(9)
+                        if (source.comment != null) output.setComment(source.comment)
+                        source.entries().each { original ->
+                            def entry = new java.util.zip.ZipEntry(original.name)
+                            entry.time = original.time
+                            if (original.extra != null) entry.extra = original.extra
+                            if (original.comment != null) entry.comment = original.comment
+                            output.putNextEntry(entry)
+                            source.getInputStream(original).withCloseable { input -> input.transferTo(output) }
+                            output.closeEntry()
+                        }
+                    }
+                }
+                // Never replace the original unless the complete result is actually smaller.
+                if (temporary.length() < archive.length()) {
+                    java.nio.file.Files.move(temporary.toPath(), archive.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                }
+            } finally {
+                java.nio.file.Files.deleteIfExists(temporary.toPath())
+            }
+        }
+    }
+}
