@@ -1,9 +1,10 @@
 package com.skrepy.overlayer.fabric;
 
-import com.skrepy.overlayer.fabric.render.OverlayRenderer;
-import net.fabricmc.loader.api.FabricLoader;
-
 import java.nio.file.Path;
+
+import com.skrepy.overlayer.fabric.render.OverlayRenderer;
+
+import net.fabricmc.loader.api.FabricLoader;
 
 @SuppressWarnings("unused")
 public class PlatformUtilsImpl {

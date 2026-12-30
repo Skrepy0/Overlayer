@@ -1,16 +1,17 @@
 package com.skrepy.overlayer;
 
+import static com.skrepy.overlayer.PlatformUtils.getGameDir;
+
+import java.nio.file.Path;
+import java.util.List;
+
+import org.slf4j.Logger;
+
 import com.mojang.logging.LogUtils;
 import com.skrepy.overlayer.data.ImageEntry;
 import com.skrepy.overlayer.data.loader.GifLoader;
 import com.skrepy.overlayer.data.loader.StaticImageLoader;
 import com.skrepy.overlayer.manager.OverlayerManager;
-import org.slf4j.Logger;
-
-import java.nio.file.Path;
-import java.util.List;
-
-import static com.skrepy.overlayer.PlatformUtils.getGameDir;
 
 public final class CommonOverlayer {
     public static final String MOD_ID = "overlayer";

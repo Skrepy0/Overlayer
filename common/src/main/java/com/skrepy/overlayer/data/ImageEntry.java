@@ -1,18 +1,5 @@
 package com.skrepy.overlayer.data;
 
-import com.icafe4j.image.ImageIO;
-import com.mojang.blaze3d.platform.NativeImage;
-import com.skrepy.overlayer.CommonOverlayer;
-import com.skrepy.overlayer.data.loader.GifLoader;
-import com.skrepy.overlayer.data.loader.LoaderHelper;
-import com.skrepy.overlayer.data.loader.StaticImageLoader;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.resources.Identifier;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -22,6 +9,21 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.icafe4j.image.ImageIO;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.skrepy.overlayer.CommonOverlayer;
+import com.skrepy.overlayer.data.loader.GifLoader;
+import com.skrepy.overlayer.data.loader.LoaderHelper;
+import com.skrepy.overlayer.data.loader.StaticImageLoader;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.resources.Identifier;
 
 public class ImageEntry {
     private static final Logger LOGGER = LoggerFactory.getLogger(ImageEntry.class);

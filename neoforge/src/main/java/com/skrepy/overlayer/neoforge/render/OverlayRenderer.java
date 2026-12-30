@@ -1,18 +1,19 @@
 package com.skrepy.overlayer.neoforge.render;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 import com.skrepy.overlayer.CommonOverlayer;
 import com.skrepy.overlayer.data.ImageEntry;
 import com.skrepy.overlayer.manager.OverlayerManager;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
 
 public class OverlayRenderer {
     private static List<ImageEntry> sortedCache = null;

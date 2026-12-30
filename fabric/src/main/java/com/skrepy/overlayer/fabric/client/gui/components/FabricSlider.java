@@ -1,9 +1,9 @@
 package com.skrepy.overlayer.fabric.client.gui.components;
 
+import java.text.DecimalFormat;
+
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.network.chat.Component;
-
-import java.text.DecimalFormat;
 
 /**
  * Fabric 环境下的 ExtendedSlider 替代实现。
@@ -25,10 +25,7 @@ public abstract class FabricSlider extends AbstractSliderButton {
     private final boolean drawString;
     private final DecimalFormat df;
 
-    public FabricSlider(int x, int y, int width, int height,
-                        Component prefix, Component suffix,
-                        double minValue, double maxValue, double currentValue,
-                        double stepSize, int precision, boolean drawString) {
+    public FabricSlider(int x, int y, int width, int height, Component prefix, Component suffix, double minValue, double maxValue, double currentValue, double stepSize, int precision, boolean drawString) {
         super(x, y, width, height, Component.empty(), toProgress(currentValue, minValue, maxValue));
         this.prefix = prefix;
         this.suffix = suffix;

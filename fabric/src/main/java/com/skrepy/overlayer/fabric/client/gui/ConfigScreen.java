@@ -2,6 +2,7 @@ package com.skrepy.overlayer.fabric.client.gui;
 
 import com.skrepy.overlayer.fabric.Config;
 import com.skrepy.overlayer.manager.OverlayerManager;
+
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.StringWidget;
@@ -10,11 +11,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 public class ConfigScreen extends Screen {
-    private static final Component[] LABELS = {
-            Component.translatable("overlayer.configuration.titleScreenBtnXOffset"),
-            Component.translatable("overlayer.configuration.titleScreenBtnYOffset"),
-            Component.translatable("overlayer.configuration.optionsScreenBtnXOffset"),
-            Component.translatable("overlayer.configuration.optionsScreenBtnYOffset")
+    private static final Component[] LABELS = {Component.translatable("overlayer.configuration.titleScreenBtnXOffset"), Component.translatable("overlayer.configuration.titleScreenBtnYOffset"), Component.translatable("overlayer.configuration.optionsScreenBtnXOffset"), Component.translatable("overlayer.configuration.optionsScreenBtnYOffset")
     };
 
     private final EditBox[] inputFields = new EditBox[4];
@@ -103,12 +100,7 @@ public class ConfigScreen extends Screen {
             addRenderableWidget(label);
 
             EditBox textField = new EditBox(
-                    this.font,
-                    startX + maxLabelWidth + labelFieldGap,
-                    y,
-                    fieldWidth,
-                    fieldHeight,
-                    Component.literal("")
+                    this.font, startX + maxLabelWidth + labelFieldGap, y, fieldWidth, fieldHeight, Component.literal("")
             );
             textField.setResponder(s -> applyIntegerFilter(textField, s));
             textField.setMaxLength(11);
@@ -122,12 +114,10 @@ public class ConfigScreen extends Screen {
         int buttonWidth = Math.clamp((int) (this.width * 0.35), 180, 400);
         // 按钮位置：表单底部下方 20px，或屏幕底部往上 60px，取较小值
         int buttonY = Math.min(
-                startY + 4 * rowGap + 20,
-                this.height - 60
+                startY + 4 * rowGap + 20, this.height - 60
         );
         Button doneButton = Button.builder(
-                CommonComponents.GUI_DONE,
-                (btn) -> this.onClose()
+                CommonComponents.GUI_DONE, (btn) -> this.onClose()
         ).pos(centerX - buttonWidth / 2, buttonY).size(buttonWidth, fieldHeight).build();
         addRenderableWidget(doneButton);
     }

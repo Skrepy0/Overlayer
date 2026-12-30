@@ -1,5 +1,7 @@
 package com.skrepy.overlayer.fabric;
+
 import com.skrepy.overlayer.fabric.datagen.ModENUSLangProvider;
+
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 

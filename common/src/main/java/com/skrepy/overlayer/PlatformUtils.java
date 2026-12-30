@@ -1,8 +1,8 @@
 package com.skrepy.overlayer;
 
-import dev.architectury.injectables.annotations.ExpectPlatform;
-
 import java.nio.file.Path;
+
+import dev.architectury.injectables.annotations.ExpectPlatform;
 
 public class PlatformUtils {
     @ExpectPlatform

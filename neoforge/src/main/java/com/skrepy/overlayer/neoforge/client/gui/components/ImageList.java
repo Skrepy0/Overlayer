@@ -1,6 +1,12 @@
 package com.skrepy.overlayer.neoforge.client.gui.components;
 
+import java.util.List;
+import java.util.function.Consumer;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.skrepy.overlayer.data.ImageEntry;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -9,10 +15,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
-import java.util.function.Consumer;
 
 public class ImageList extends ObjectSelectionList<ImageList.@NotNull Entry> {
     private static final int DELETE_BUTTON_WIDTH = 20;

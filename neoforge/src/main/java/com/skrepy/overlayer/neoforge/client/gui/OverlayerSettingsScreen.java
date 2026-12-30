@@ -1,9 +1,16 @@
 package com.skrepy.overlayer.neoforge.client.gui;
 
+import static com.skrepy.overlayer.manager.OverlayerManager.*;
+
+import java.util.List;
+
+import org.jetbrains.annotations.NotNull;
+
 import com.skrepy.overlayer.CommonOverlayer;
 import com.skrepy.overlayer.data.ImageEntry;
 import com.skrepy.overlayer.manager.OverlayerManager;
 import com.skrepy.overlayer.neoforge.client.gui.components.ImageList;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -13,11 +20,6 @@ import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
-
-import static com.skrepy.overlayer.manager.OverlayerManager.*;
 
 public class OverlayerSettingsScreen extends Screen {
     private static final Component TITLE = Component.translatable("overlayer.screen.settings_page.title");

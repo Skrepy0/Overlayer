@@ -1,10 +1,6 @@
 package com.skrepy.overlayer.manager;
 
-import com.skrepy.overlayer.CommonOverlayer;
-import com.skrepy.overlayer.data.ImageEntry;
-import com.skrepy.overlayer.data.OverlayerData;
-import com.skrepy.overlayer.data.OverlayerDataManager;
-import net.minecraft.network.chat.Component;
+import static com.skrepy.overlayer.PlatformUtils.invalidateSortCache;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,7 +10,12 @@ import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
-import static com.skrepy.overlayer.PlatformUtils.invalidateSortCache;
+import com.skrepy.overlayer.CommonOverlayer;
+import com.skrepy.overlayer.data.ImageEntry;
+import com.skrepy.overlayer.data.OverlayerData;
+import com.skrepy.overlayer.data.OverlayerDataManager;
+
+import net.minecraft.network.chat.Component;
 
 public class OverlayerManager {
     private static final OverlayerManager INSTANCE = new OverlayerManager();
@@ -50,8 +51,7 @@ public class OverlayerManager {
 
     public static void selectFile(long window, Executor screenExecutor, Consumer<String> onSelected) {
         String label = Component.translatable("overlayer.screen.common.select_pic").getString();
-        ImageFileDialog.open(window, label, CommonOverlayer.validFormat,
-                path -> screenExecutor.execute(() -> onSelected.accept(path)));
+        ImageFileDialog.open(window, label, CommonOverlayer.validFormat, path -> screenExecutor.execute(() -> onSelected.accept(path)));
     }
 
     public List<ImageEntry> getInstances() {

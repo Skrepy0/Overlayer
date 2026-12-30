@@ -1,14 +1,16 @@
 package com.skrepy.overlayer.fabric.mixin;
 
-import com.skrepy.overlayer.fabric.Config;
-import com.skrepy.overlayer.fabric.OverlayerClient;
-import com.skrepy.overlayer.fabric.render.OverlayRenderer;
-import com.skrepy.overlayer.manager.OverlayerManager;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import com.skrepy.overlayer.fabric.Config;
+import com.skrepy.overlayer.fabric.OverlayerClient;
+import com.skrepy.overlayer.fabric.render.OverlayRenderer;
+import com.skrepy.overlayer.manager.OverlayerManager;
+
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 @Mixin(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class)
 public class AbstractContainerScreenMixin {

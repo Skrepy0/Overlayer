@@ -1,15 +1,17 @@
 package com.skrepy.overlayer.fabric;
 
-import com.skrepy.overlayer.CommonOverlayer;
-import net.fabricmc.api.ModInitializer;
+import static com.mojang.text2speech.Narrator.LOGGER;
 
 import java.nio.file.Path;
 
-import static com.mojang.text2speech.Narrator.LOGGER;
+import com.skrepy.overlayer.CommonOverlayer;
+
+import net.fabricmc.api.ModInitializer;
 
 
 public class OverlayerFabric implements ModInitializer {
     public static Path GAME_DIR;
+
     @Override
     public void onInitialize() {
         CommonOverlayer.init();

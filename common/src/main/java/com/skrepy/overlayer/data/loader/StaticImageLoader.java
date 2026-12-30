@@ -1,13 +1,6 @@
 package com.skrepy.overlayer.data.loader;
 
-import com.icafe4j.image.ImageIO;
-import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.resources.Identifier;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import static com.skrepy.overlayer.data.loader.LoaderHelper.convertToNativeImage;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -17,7 +10,16 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import static com.skrepy.overlayer.data.loader.LoaderHelper.convertToNativeImage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.icafe4j.image.ImageIO;
+import com.mojang.blaze3d.platform.NativeImage;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.resources.Identifier;
 
 /**
  * 异步加载静态图片，使用 icafe4j 解码。

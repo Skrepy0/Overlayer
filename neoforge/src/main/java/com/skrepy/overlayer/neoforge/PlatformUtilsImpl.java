@@ -1,9 +1,10 @@
 package com.skrepy.overlayer.neoforge;
 
-import com.skrepy.overlayer.neoforge.render.OverlayRenderer;
-import net.neoforged.fml.loading.FMLPaths;
-
 import java.nio.file.Path;
+
+import com.skrepy.overlayer.neoforge.render.OverlayRenderer;
+
+import net.neoforged.fml.loading.FMLPaths;
 
 @SuppressWarnings("unused")
 public class PlatformUtilsImpl {

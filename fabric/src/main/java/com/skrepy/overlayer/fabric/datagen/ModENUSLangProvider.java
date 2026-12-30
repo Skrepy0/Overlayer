@@ -1,10 +1,10 @@
 package com.skrepy.overlayer.fabric.datagen;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
-
-import java.util.concurrent.CompletableFuture;
 
 public class ModENUSLangProvider extends FabricLanguageProvider {
 
